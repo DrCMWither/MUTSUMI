@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/mutsumi-cli",
+  "crates/mutsumi-common",
+  "crates/mutsumi-profile",
+  "crates/mutsumi-extract",
+  "crates/mutsumi-eval",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/DrCMWither/MUTSUMI"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+pcap-parser = "0.17"
+etherparse = "0.20"
+
+walkdir = "2"

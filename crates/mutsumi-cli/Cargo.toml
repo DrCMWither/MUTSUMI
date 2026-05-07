@@ -1,0 +1,19 @@
+[package]
+name = "mutsumi-cli"
+version = "0.1.0"
+edition.workspace = true
+
+[[bin]]
+name = "mutsumi"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+mutsumi-common = { path = "../mutsumi-common" }
+mutsumi-profile = { path = "../mutsumi-profile" }
+mutsumi-extract = { path = "../mutsumi-extract" }
+mutsumi-eval = { path = "../mutsumi-eval" }
