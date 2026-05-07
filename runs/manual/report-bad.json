@@ -1,0 +1,17 @@
+{
+  "profile": "h3-small-web",
+  "target_flows": 2,
+  "candidate_flows": 1,
+  "threshold": 0.911,
+  "verdict": "reject",
+  "score": {
+    "packet_size_jsd": 0.8264919814819732,
+    "iat_jsd": 0.8959924090303992,
+    "burst_size_jsd": 1.0,
+    "direction_ratio_abs": 0.4842105263157895,
+    "duration_ks": 1.0,
+    "first_n_shape": 0.30800000000000005,
+    "weighted_distance": 0.6249978787574115,
+    "score": 0.37500212124258847
+  }
+}

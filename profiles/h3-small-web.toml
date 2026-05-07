@@ -1,0 +1,41 @@
+schema_version = 1
+name = "h3-small-web"
+cover_family = "http3-small-web"
+
+[flow]
+transport = "udp"
+ports = [443, 4433, 8443]
+direction_policy = "first_observed_endpoint_is_client"
+idle_timeout_ms = 30000
+
+[extract]
+max_packets_per_flow = 256
+keep_first_n_packets = 32
+keep_raw_samples = true
+
+[extract.quic]
+enabled = true
+classify_udp_443_as_quic_like = true
+parse_long_header_observables = true
+
+[features.packet_size]
+bins = [0, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1280, 1500]
+
+[features.iat_ms]
+bins = [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 250.0, 1000.0]
+
+[features.burst]
+idle_gap_ms = 25.0
+min_packets = 2
+
+[eval.weights]
+packet_size_jsd = 0.114
+iat_jsd = 0.514
+burst_size_jsd = 0.1919
+direction_ratio_abs = 0.810
+duration_ks = 0.114
+first_n_shape = 0.514
+
+[eval.score]
+method = "one_minus_weighted_distance"
+accept_threshold = 0.911
